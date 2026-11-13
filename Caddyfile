@@ -56,3 +56,11 @@
 		header_up X-Real-IP {client_ip}
 	}
 }
+
+# LocalConvert (file-converter): a separate compose project on this host that publishes its nginx
+# on :8081. Cloudflare terminates TLS and sends this hostname to the same origin port as the QR
+# site; the host-specific block wins over the ":80" catch-all above. 172.17.0.1 is the docker0
+# gateway, i.e. the host as seen from this container.
+http://convert.getqrmaker.com {
+	reverse_proxy 172.17.0.1:8081
+}
