@@ -106,7 +106,7 @@ flowchart TD
 ## 구조
 
 ```
-src/app/                 라우트: / /ko /batch /[slug] /ko/[slug] /guides/* /contact /terms /admin/* /api/*
+src/app/                 라우트: / /<언어> /batch /<언어>/batch /[slug] /<언어>/[slug] /guides/* /contact /terms /admin/* /api/*
 src/components/qr/       생성기 UI(타입 타일·폼·미리보기·꾸미기·플랫폼 피커·인쇄 안내판·렌더 헬퍼)
 src/components/batch/    일괄 생성(표 편집기, 붙여 넣기 파서, STORE ZIP 작성기)
 src/components/pages/    Home/Landing/Batch/About/Privacy/Guides/Contact/Terms 본문(언어 공유)
@@ -140,7 +140,7 @@ npm run build            # DB 없이도 빌드됨 (모든 페이지가 요청 �
 > 콘솔 설정부터 운영 체크리스트까지 전체 절차는 [`docs/배포-절차.md`](docs/배포-절차.md)에 있습니다. 아래는 요약입니다.
 
 1. OCI 콘솔 → VCN 보안 목록 → Ingress **80, 443** 추가
-2. 서버에서 (private 저장소는 GitHub 토큰을 비밀번호로):
+2. 서버에서:
    ```bash
    git clone https://github.com/vittroi384/qr-web.git ~/qr-web
    bash ~/qr-web/scripts/server-setup.sh   # iptables 개방, Docker 설치, .env 생성(비밀값 자동)
@@ -204,7 +204,7 @@ npm run build            # DB 없이도 빌드됨 (모든 페이지가 요청 �
 - AdSense 게시자 ID·슬롯 6개 (승인을 받지 못해 현재 광고 표시 꺼짐)
 - 인쇄 제휴 링크 — 인쇄 안내판 다이얼로그와 Wi-Fi·명함·메뉴판 등 인쇄 수요가 있는 랜딩 페이지에 "Sponsored" 카드로 노출(`rel="sponsored"`), 비우면 미표시
 - 후원 링크(Buy Me a Coffee 등) — 푸터에 작은 링크, 비우면 미표시
-- 사용 사례 랜딩 — `/restaurant-menu-qr-code`, `/wedding-qr-code`, `/business-card-qr-code`, `/google-review-qr-code`, `/wifi-qr-code-for-cafe` (+ `/ko/…`)
+- 사용 사례 랜딩 — `/restaurant-menu-qr-code`, `/wedding-qr-code`, `/business-card-qr-code`, `/google-review-qr-code`, `/wifi-qr-code-for-cafe`, `/qr-code-with-logo`, `/instagram-qr-code`, `/youtube-qr-code`, `/bulk-qr-code-generator` (+ `/<언어>/…`)
 
 ## 환경변수
 
@@ -244,7 +244,7 @@ npm run build            # DB 없이도 빌드됨 (모든 페이지가 요청 �
 
 ## 만든 방식
 
-1인 개발이며, 구현 과정에서 AI 코딩 도구를 보조로 사용했습니다. 무엇을 만들지와 설계 결정(정적 QR만, 회원가입 없음, 10개 언어, 관리자에 무엇을 기록할지)은 직접 내렸고 그 근거를 [`docs/결정-기록`](docs/결정-기록/README.md)에 남겼습니다. 모든 변경은 CI(lint → 타입 → 단위 → 빌드 → E2E → Docker 빌드)를 통과한 뒤 main에 올립니다.
+구현 과정에서 AI 코딩 도구를 보조로 사용했습니다. 무엇을 만들지와 설계 결정(정적 QR만, 회원가입 없음, 10개 언어, 관리자에 무엇을 기록할지)은 직접 내렸고 그 근거를 [`docs/결정-기록`](docs/결정-기록/README.md)에 남겼습니다. 모든 변경은 CI(lint → 타입 → 단위 → 빌드 → E2E → Docker 빌드)를 통과한 뒤 main에 올립니다.
 
 랜딩 본문은 도구로 초안을 만들고 사실 관계를 검토했으며, 원어민 검수 전입니다.
 
