@@ -197,7 +197,8 @@ export default async function LogsPage({ searchParams }: { searchParams: Promise
           empty="조건에 맞는 기록이 없습니다."
           columns={[
             { head: <span className="sr-only">선택</span>, headClassName: "w-10", cell: (run) => <RunCheckbox run={run} /> },
-            { head: "언제", className: "stack-inline whitespace-nowrap", cell: (run) => <RunWhen run={run} /> },
+            // Phone cards put the pieces on one line, which must be able to wrap between them (a long run overflowed the card).
+            { head: "언제", className: "stack-inline sm:whitespace-nowrap", cell: (run) => <RunWhen run={run} /> },
             { head: "무엇을", className: "max-w-md", cell: (run) => <RunWhat run={run} /> },
             { head: "어떻게 저장", cell: (run) => <RunEvents run={run} /> },
             {
@@ -261,13 +262,13 @@ function RunWhen({ run: { rows: rs } }: { run: LogRun }) {
       <div className="text-sm font-medium text-foreground">
         <TimeAgo value={r.created_at} />
       </div>
-      <div className="mt-0.5 text-[11px] text-muted tabular-nums">{formatDate(r.created_at).replace(" KST", "")}</div>
+      <div className="mt-0.5 text-[11px] whitespace-nowrap text-muted tabular-nums">{formatDate(r.created_at).replace(" KST", "")}</div>
       {rs.length > 1 ? (
-        <div className="mt-0.5 text-[11px] text-muted">
+        <div className="mt-0.5 text-[11px] whitespace-nowrap text-muted">
           처음 <TimeAgo value={oldest.created_at} />
         </div>
       ) : null}
-      <div className="mt-0.5 font-mono text-[11px] text-muted">
+      <div className="mt-0.5 font-mono text-[11px] whitespace-nowrap text-muted">
         #{rs.length === 1 ? r.id : r.id - oldest.id === rs.length - 1 ? `${oldest.id}–${r.id}` : `${r.id} 외 ${rs.length - 1}건`}
       </div>
     </>
