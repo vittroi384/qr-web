@@ -57,6 +57,11 @@ export async function HomePage({ locale }: { locale: Locale }) {
         acceptedAnswer: { "@type": "Answer", text: plain(f.a) },
       })),
     },
+    // The site's name for search results. Google reads WebSite data on the root home page only;
+    // the bare domain is the fallback name.
+    ...(locale === DEFAULT_LOCALE
+      ? [{ "@context": "https://schema.org", "@type": "WebSite", name: s.site_name, alternateName: base.replace(/^https?:\/\//, ""), url: `${base}/` }]
+      : []),
   ];
 
   return (

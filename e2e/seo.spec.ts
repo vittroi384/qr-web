@@ -46,6 +46,10 @@ test.describe("SEO surface", () => {
     expect(sitemap.status()).toBe(200);
     const xml = await sitemap.text();
     expect((xml.match(/<loc>/g) ?? []).length).toBeGreaterThanOrEqual(36);
+    // <lastmod> is a fixed content date, never the request time.
+    const lastmods = xml.match(/<lastmod>[^<]*<\/lastmod>/g) ?? [];
+    expect(lastmods.length).toBeGreaterThanOrEqual(36);
+    for (const m of lastmods) expect(m).toMatch(/^<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>$/);
 
     const robots = await request.get("/robots.txt");
     expect(robots.status()).toBe(200);
@@ -73,5 +77,14 @@ test.describe("SEO surface", () => {
     const key = await request.get("/indexnow-key.txt");
     expect(key.status()).toBe(200);
     expect((await key.text()).trim()).toMatch(/^[0-9a-f]{32}$/);
+  });
+
+  test("root home page names the site (WebSite JSON-LD)", async ({ page }) => {
+    await page.goto("/");
+    const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((b) => JSON.parse(b));
+    const site = blocks.find((b) => b["@type"] === "WebSite");
+    expect(site.name).toBe("GetQRMaker");
+    expect(new URL(site.url).pathname).toBe("/");
+    expect(site.alternateName).toBe(new URL(site.url).host);
   });
 });
